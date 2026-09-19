@@ -1,29 +1,38 @@
-import { Inter, Outfit } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-// Font utama yang lebih elegan dan modern
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "100 900",
+  display: "swap",
   variable: "--font-inter",
 });
 
-// Font alternatif untuk elemen tech
-const outfit = Outfit({
-  subsets: ["latin"],
+const outfit = localFont({
+  src: "./fonts/outfit-latin.woff2",
+  weight: "100 900",
+  display: "swap",
   variable: "--font-outfit",
 });
 
 export const metadata = {
-  title: "YOData - Data Science & Automation Solutions",
-  description: "Professional data science, statistics, and tech automation consulting by Rafly",
+  title: "YOData — Data Analysis, Dashboard & Automation",
+  description:
+    "Jasa data analysis, dashboard, dan automation di Indonesia untuk individu, peneliti, dan bisnis. Basic data cleaning mulai Rp75.000. Konsultasi via WhatsApp.",
+  openGraph: {
+    title: "YOData — Data Analysis, Dashboard & Automation",
+    description:
+      "Pengolahan data untuk riset, pekerjaan, dan bisnis di Indonesia. Basic data cleaning mulai Rp75.000.",
+    locale: "id_ID",
+    type: "website",
+    siteName: "YOData",
+  },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="id" className="h-full antialiased">
-      <body className={`${inter.variable} ${outfit.variable} min-h-full flex flex-col bg-white text-slate-900 font-[var(--font-inter)]`}>
-        {children}
-      </body>
+    <html lang="id">
+      <body className={`${inter.variable} ${outfit.variable}`}>{children}</body>
     </html>
   );
 }

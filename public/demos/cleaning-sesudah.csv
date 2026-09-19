@@ -1,0 +1,3 @@
+nama_produk,kategori,catatan
+Kopi Susu,Minuman,Format diseragamkan; duplikat digabung dengan asumsi satu baris per produk
+Roti,,Kategori kosong; perlu konfirmasi

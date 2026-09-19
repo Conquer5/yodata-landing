@@ -1,0 +1,6 @@
+metrik,nilai,satuan,jenis_data
+total_penjualan,120000000,rupiah,sintetis
+rata_rata_bulanan,20000000,rupiah,sintetis
+periode,6,bulan,sintetis
+bulan_tertinggi,Jun,bulan,sintetis
+penjualan_tertinggi,30000000,rupiah,sintetis

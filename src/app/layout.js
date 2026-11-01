@@ -16,13 +16,13 @@ const outfit = localFont({
 });
 
 export const metadata = {
-  title: "YOData — Data Analysis, Dashboard & Automation",
+  title: "YOData: Statistik, Dashboard & Machine Learning",
   description:
-    "Jasa data analysis, dashboard, dan automation di Indonesia untuk individu, peneliti, dan bisnis. Basic data cleaning mulai Rp75.000. Konsultasi via WhatsApp.",
+    "Jasa statistik SPSS, dashboard, machine learning, deep learning, NLP, automasi, dan scraping. Cleaning mulai Rp75.000; dashboard dan scraping mulai Rp150.000.",
   openGraph: {
-    title: "YOData — Data Analysis, Dashboard & Automation",
+    title: "YOData: Statistik, Dashboard & Machine Learning",
     description:
-      "Pengolahan data untuk riset, pekerjaan, dan bisnis di Indonesia. Basic data cleaning mulai Rp75.000.",
+      "Dari data ke kemungkinan baru. Statistik, dashboard, model prediksi, dan automasi untuk riset, pekerjaan, dan bisnis di Indonesia.",
     locale: "id_ID",
     type: "website",
     siteName: "YOData",
@@ -31,7 +31,19 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="id">
+    <html lang="id" suppressHydrationWarning>
+      <head>
+        <script id="theme-init" dangerouslySetInnerHTML={{ __html: `
+          (() => {
+            let theme;
+            try { theme = localStorage.getItem('yodata-theme'); } catch {}
+            if (theme !== 'light' && theme !== 'dark') {
+              theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            }
+            document.documentElement.dataset.theme = theme;
+          })();
+        ` }} />
+      </head>
       <body className={`${inter.variable} ${outfit.variable}`}>{children}</body>
     </html>
   );

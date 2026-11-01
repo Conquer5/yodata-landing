@@ -2,8 +2,9 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
+import { FiMenu, FiX } from "react-icons/fi";
 import { navigation, whatsappUrl } from "@/lib/site";
+import ThemeToggle from "./ThemeToggle";
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -43,29 +44,31 @@ export default function SiteHeader() {
             </a>
           ))}
           <a
-            href="#harga"
+            href="#layanan"
             className="mobile-price"
             onClick={() => setOpen(false)}
           >
-            Harga Layanan
+            Lihat harga awal
           </a>
         </nav>
         <a
-          className="button button-navy nav-cta"
+          className="button button-small nav-cta"
           href={whatsappUrl()}
           target="_blank"
           rel="noopener noreferrer"
         >
-          Konsultasi Gratis <FiArrowUpRight aria-hidden="true" />
+          Diskusikan proyek
         </a>
+        <ThemeToggle />
         <button
           ref={toggle}
           className="menu-toggle"
-          aria-label={open ? "Tutup navigasi" : "Buka navigasi"}
+          aria-label={open ? "Tutup menu navigasi" : "Menu navigasi"}
           aria-expanded={open}
           aria-controls="main-navigation"
           onClick={() => setOpen(!open)}
         >
+          <span>{open ? "Tutup" : "Menu"}</span>
           {open ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
         </button>
       </div>

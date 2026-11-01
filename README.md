@@ -1,6 +1,7 @@
 # YOData
 
-Landing page jasa data untuk individu, peneliti, mahasiswa, UMKM, dan tim kecil di Indonesia. Dibangun dengan Next.js 16.2.2 App Router, React 19, Tailwind CSS 4, dan CSS responsif. Versi framework tetap mengikuti proyek awal.
+Landing promosi jasa data di Indonesia. Next.js 16.2.2, React 19, font lokal,
+CSS responsif, tanpa backend atau dependensi animasi tambahan.
 
 ## Menjalankan
 
@@ -9,69 +10,79 @@ npm ci
 npm run dev
 ```
 
-Buka http://localhost:3000. Untuk produksi:
+Produksi dan pemeriksaan:
 
 ```bash
 npm run lint
+node scripts/check-content.mjs
 npm run build
 npm start
+node scripts/check-ui.mjs
 ```
 
-Proyek menggunakan JavaScript; belum tersedia skrip typecheck atau suite unit test. Turbopack memerlukan izin menjalankan proses dan membuka port lokal. Font disimpan lokal sehingga build tidak membutuhkan akses Google Fonts.
+Jika Turbopack tidak dapat berjalan dalam sandbox, gunakan
+`npm run build -- --webpack`. Untuk port preview berbeda:
+`YODATA_URL=http://127.0.0.1:3012 node scripts/check-ui.mjs`.
+Browser QA membutuhkan Chrome lokal, Node 24/WebSocket, dan izin membuka port.
+Hasil pemeriksaan serta screenshot disimpan ke `/tmp/yodata-qa/`.
+Tidak ada skrip typecheck terpisah; Next melakukan pemeriksaan saat build.
 
-## Sumber yang dapat diedit
+## Sumber
 
-- `src/app/page.js`: susunan landing page, paket harga, dan studi kasus demo.
-- `src/lib/site.js`: nomor WhatsApp, pesan kontekstual, navigasi, layanan, dan FAQ.
-- `src/components/SiteHeader.js`: navigasi desktop dan menu mobile; Escape menutup menu dan mengembalikan fokus.
-- `src/components/DemoVisuals.js`: visual dashboard, cleaning, dan alur data dengan angka sintetis.
-- `src/app/globals.css`: warna, tipografi, layout responsif, fokus keyboard, dan reduced motion.
-- `src/app/layout.js`: metadata Indonesia dan pemuatan font lokal.
-- `src/app/fonts/`: subset Latin font variabel Inter dan Outfit, beserta lisensi OFL. Sumber: https://github.com/google/fonts/tree/main/ofl/inter dan https://github.com/google/fonts/tree/main/ofl/outfit. Font disubset menjadi WOFF2 untuk Latin dan tanda baca.
-- `public/demos/`: CSV sintetis yang dapat diunduh dari detail studi kasus.
-- `public/logo.png`: identitas YOData yang sudah ada, ditampilkan dengan `next/image`.
+- `src/app/page.js`: hero, eksplorasi, enam layanan/harga, cara kerja, FAQ, kontak.
+- `src/components/ScrollStory.js`: empat bab dan koreografi berbasis posisi scroll.
+- `src/components/DemoVisuals.js`: diagram dan dashboard ilustratif.
+- `src/components/SiteHeader.js`: menu mobile dengan Escape dan pengembalian fokus.
+- `src/components/ThemeToggle.js`: pilihan terang/gelap yang disimpan di browser.
+- `src/lib/site.js`: layanan, harga, FAQ, navigasi, dan pesan WhatsApp.
+- `src/app/globals.css`: tema charcoal/terang, aksen hijau, sliding scroll, layout dan reduced motion.
+- `src/app/layout.js`: font lokal Outfit/Inter dan metadata bahasa Indonesia.
+- `public/logo.png`: logo asli; `public/demos/`: lima CSV sintetis yang dapat diunduh.
 
-## Isi dan pricing
+## Layanan dan biaya
 
-Urutan halaman: navigasi → hero → masalah → empat layanan → harga/penawaran Basic → portfolio → cara kerja → alasan memilih YOData → segmen pelanggan dan dukungan riset → tentang → FAQ → CTA WhatsApp.
+Cleaning dasar mulai Rp75.000. Statistik deskriptif sederhana, dashboard
+sederhana, dan scraping sederhana mulai Rp150.000. Model dan automasi
+menggunakan estimasi setelah scope ditinjau. Tidak ada paket universal yang
+menyamakan biaya cleaning dengan deep learning atau transformer.
 
-- Basic mulai **Rp75.000**: format, duplikat, nilai kosong, konsistensi dasar, dan file hasil cleaning. Tidak termasuk analisis statistik, dashboard, atau automation.
-- Standard mulai **Rp150.000**: cleaning, analisis deskriptif, visualisasi sederhana, dan interpretasi dasar.
-- Custom mulai **Rp300.000**: scope khusus untuk dashboard, analisis lanjutan, automation, atau scraping. Bukan bundel seluruh layanan.
+Statistik mencakup SPSS/R/Python, pemilihan metode, asumsi, dan interpretasi.
+Model mencakup tabular, citra, NLP, supervised/unsupervised, deep learning,
+transformer, dan embedding sesuai kebutuhan. AI Agent belum dipromosikan.
+Harga akhir mengikuti dataset, metode, output, tools, dan kompleksitas.
 
-Harga akhir mengikuti ukuran data, kompleksitas, tools, dan output. Kelayakan scraping mengikuti izin akses, robots, ketentuan situs, dan batasan teknis. CTA tetap menuju nomor WhatsApp asli: **6285189345001**.
+## Gerak dan kejujuran visual
 
-Klaim jumlah proyek, persentase keberhasilan/validitas data, dukungan sepanjang waktu, afiliasi universitas, tenggat universal, garansi hasil, dan revisi tanpa batas telah dihapus. Layanan riset berfokus pada dukungan analisis dan pemahaman, dengan tanggung jawab akademik tetap pada peneliti.
+Desktop yang cukup tinggi memakai satu workspace sticky dengan empat adegan:
+dashboard, statistik, model, dan automasi. ViewTimeline native mengendalikan
+opacity serta transform secara kontinu. Browser tanpa ViewTimeline memakai
+WAAPI yang waktunya diperbarui melalui requestAnimationFrame saat scroll,
+bukan pemicu reveal atau scroll hijacking.
 
-## Transparansi demo
+Mobile/tablet, layar pendek, pembesaran teks, reduced motion, dan tanpa
+JavaScript mempertahankan empat figur inline. Pada perangkat yang mendukung,
+figur mobile memakai animasi CSS berbasis view timeline. Reduced motion
+menonaktifkan animasi dan smooth scrolling.
 
-Semua kartu berlabel **Demo Case Study**; tidak ada klaim proyek klien atau dampak bisnis nyata.
+Judul, bab cerita, layanan, proses, FAQ, dan penutup juga memakai sliding
+berbasis CSS view timeline yang mengikuti scroll maju atau mundur. Tidak ada
+fade yang menyembunyikan teks. Browser tanpa dukungan tetap menampilkan isi.
 
-- `penjualan.csv`: enam bulan sintetis; total Rp120 juta, rata-rata Rp20 juta, tertinggi Juni Rp30 juta. Dashboard menampilkan angka ini, bukan metrik YOData.
-- `cleaning-sebelum.csv` dan `cleaning-sesudah.csv`: penyeragaman format, penggabungan duplikat dengan asumsi satu baris per produk, dan penandaan kategori kosong. Nilai yang hilang tidak dikarang.
-- `rekap-penjualan.csv`: contoh output ringkasan dari data penjualan tersebut. Diagram reporting adalah simulasi alur, bukan layanan otomatis yang berjalan di website.
-- `katalog.csv`: contoh keluaran dari katalog produk sintetis yang dijelaskan dalam detail kartu. Tidak melakukan scraping situs eksternal.
+Tombol matahari/bulan di header memilih mode terang atau gelap. Pilihan
+tersimpan di localStorage; kunjungan awal mengikuti preferensi perangkat.
+Script kecil di head menerapkan tema sebelum body dirender. Tombol tetap
+bekerja bila browser memblokir penyimpanan. PNG logo asli sudah transparan;
+kotak latar CSS dihapus, dengan siluet putih di gelap dan warna asli di terang.
 
-Saat menambahkan proyek nyata, gunakan izin pemilik data dan hapus informasi sensitif. Label demo dipertahankan sampai ada bukti proyek nyata. Jangan memasukkan klaim, testimoni, sertifikasi, atau angka dampak tanpa sumber yang dapat diverifikasi.
+Visual adalah ilustrasi layanan, bukan hasil proyek klien, uji SPSS langsung,
+atau inferensi model. Dashboard menggunakan `penjualan.csv`: 12, 18, 15, 24,
+21, 30 juta rupiah; total Rp120 juta. Visual statistik tidak mengklaim p-value,
+dan diagram model tidak mengklaim akurasi. CSV cleaning tetap menandai kategori
+yang kosong. Scraping demo tidak mengakses situs pihak ketiga.
 
-## Pemeriksaan manual
+Kontak tetap WhatsApp 6285189345001, Instagram yodata.id, TikTok @yodata.id.
+Konsultasi awal menyarankan sampel yang disamarkan. Tidak ada upload, pembayaran,
+autentikasi, analitik baru, testimoni, atau angka dampak yang dikarang.
 
-Uji lebar 360, 390, 768, dan 1440 piksel. Pastikan tidak ada horizontal overflow; menu mobile bisa dibuka, dipakai, dan ditutup dengan Escape; FAQ dan detail demo dapat dioperasikan dengan keyboard; CSV dapat diunduh; semua anchor navigasi valid; dan CTA WhatsApp tetap menggunakan nomor serta pesan yang benar. Periksa kontras, fokus keyboard, reduced motion, metadata tunggal, dan error konsol.
-
-## Lanjutan
-
-Portofolio dapat dikembangkan menjadi proyek demonstrasi lengkap atau studi kasus klien yang telah mendapat izin. Situs saat ini tidak memiliki backend, formulir unggah, pembayaran, autentikasi, atau analitik pengunjung.
-
-## Hasil QA — 19 September 2026
-
-- `npm run lint`: lulus.
-- `npm run build`: lulus; halaman `/` diprerender statis.
-- Build awal gagal mengunduh Google Fonts; diperbaiki dengan font lokal. Batasan port/proses sandbox untuk Turbopack diatasi dengan menjalankan build dalam lingkungan yang mengizinkannya, tanpa mengganti framework.
-- Pemeriksaan Chrome pada build produksi: lebar 360, 390, 768, dan 1440 px lulus tanpa horizontal overflow.
-- Menu mobile, tautan bagian, Escape/fokus menu, 8 FAQ, 4 detail demo, 5 unduhan CSV, pesan WhatsApp, dan reduced motion diperiksa.
-- Satu H1, satu meta description, tidak ada target anchor hilang, dan semua CTA WhatsApp memakai nomor asli.
-- axe-core dengan aturan WCAG 2 A/AA dan WCAG 2.1 AA: tidak ada pelanggaran yang terdeteksi pada keempat ukuran setelah perbaikan kontras. Ini pemeriksaan otomatis, bukan sertifikasi aksesibilitas.
-- Tidak ada error konsol/page error pada pengujian browser terakhir.
-- Label grafik demo tidak terpotong setelah tinggi preview mengikuti isi.
-- Perhitungan CSV demo (total/rata-rata/maksimum) dan pemeliharaan kategori kosong tervalidasi.
-- Tidak ada skrip typecheck terpisah atau suite unit test bawaan yang dapat dijalankan.
+Arahan visual dan alasan keputusan: [DESIGN.md](DESIGN.md).
+Bukti verifikasi dan Delivery Gate: [docs/QA.md](docs/QA.md).

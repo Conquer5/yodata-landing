@@ -8,107 +8,73 @@ export function whatsappUrl(service) {
 }
 
 export const navigation = [
-  ["Layanan", "layanan"],
-  ["Portfolio", "proyek"],
-  ["Cara Kerja", "cara-kerja"],
-  ["Tentang", "tentang"],
+  ["Eksplorasi", "eksplorasi"],
+  ["Layanan & harga", "layanan"],
+  ["Cara kerja", "cara-kerja"],
   ["FAQ", "faq"],
 ];
 
 export const services = [
   {
-    icon: "analysis",
-    title: "Data Analysis",
-    description:
-      "Dari data mentah menjadi informasi yang bisa dipahami dan digunakan.",
-    examples: [
-      "Cleaning & persiapan data",
-      "Analisis eksploratif & statistik",
-      "Visualisasi & interpretasi",
-    ],
-    tools: "Excel · Python · R · SPSS",
+    title: "Data Cleaning",
+    description: "Mulai dengan fondasi yang rapi. Periksa format, duplikat, nilai kosong, dan konsistensi dataset sebelum melangkah ke analisis.",
+    examples: ["Normalisasi format dan kategori", "Pemeriksaan duplikat dan nilai kosong", "Dataset hasil cleaning dan catatan perubahan"],
+    tools: "Excel · Google Sheets · Python",
     price: "Rp75.000",
-    note: "Untuk basic data cleaning",
-    cta: "Diskusikan data Anda",
+    note: "Untuk cleaning dasar pada dataset sederhana.",
+    cta: "Diskusikan cleaning data",
   },
   {
-    icon: "dashboard",
+    title: "Analisis Statistik",
+    description: "Punya pertanyaan penelitian? Kita pilih pendekatan statistik yang sesuai, periksa asumsi, lalu bahas interpretasi dan batasan hasilnya.",
+    examples: ["Statistik deskriptif dan eksplorasi", "Uji hipotesis, korelasi, dan regresi", "Pemilihan metode, pemeriksaan asumsi, dan interpretasi"],
+    tools: "SPSS · R · Python · Excel",
+    price: "Rp150.000",
+    note: "Untuk analisis deskriptif sederhana. Uji lanjutan mengikuti scope.",
+    cta: "Diskusikan analisis statistik",
+  },
+  {
     title: "Dashboard & BI",
-    description:
-      "Pantau penjualan dan kinerja dalam laporan yang lebih mudah dibaca.",
-    examples: [
-      "Dashboard penjualan & KPI",
-      "Laporan Excel / Google Sheets",
-      "Dashboard interaktif",
-    ],
-    tools: "Power BI · Looker Studio · Streamlit",
-    price: "Rp300.000",
-    note: "Scope dashboard sederhana",
+    description: "Ubah data yang sulit dipantau menjadi tampilan yang membantu membaca tren, membandingkan periode, dan melihat indikator yang relevan.",
+    examples: ["Dashboard penjualan atau operasional", "Visualisasi dan indikator sesuai kebutuhan", "Filter dan laporan interaktif sesuai scope"],
+    tools: "Power BI · Looker Studio · Excel · Streamlit",
+    price: "Rp150.000",
+    note: "Untuk dashboard sederhana. Sumber data dan interaksi memengaruhi biaya.",
     cta: "Rencanakan dashboard",
   },
   {
-    icon: "automation",
+    title: "Machine Learning & Deep Learning",
+    description: "Dari prediksi hingga penemuan pola. Pendekatan ditentukan oleh jenis data, tujuan, ketersediaan label, dan cara mengevaluasi model.",
+    examples: ["Tabular: klasifikasi, regresi, dan prediksi", "Citra dan NLP: klasifikasi gambar atau teks", "Unsupervised learning: clustering dan eksplorasi pola", "Deep learning, transformer, dan embedding sesuai kebutuhan"],
+    tools: "Python · scikit-learn · TensorFlow / PyTorch",
+    price: null,
+    note: "Estimasi setelah meninjau dataset, metode, evaluasi, dan kebutuhan komputasi.",
+    cta: "Diskusikan kebutuhan model",
+  },
+  {
     title: "Automation",
-    description:
-      "Kurangi pekerjaan data manual yang harus diulang setiap hari atau minggu.",
-    examples: [
-      "Otomatisasi Excel & Google Sheets",
-      "Penggabungan data antarfile",
-      "Pemrosesan & laporan berkala",
-    ],
+    description: "Input dan rekap yang dikerjakan berulang bisa dibuat menjadi alur otomatis, dengan validasi serta penanganan kesalahan yang sesuai.",
+    examples: ["Otomatisasi Excel dan Google Sheets", "Penggabungan dan pemrosesan banyak file", "Rekap serta laporan berkala sesuai alur kerja"],
     tools: "Python · Excel · Google Sheets",
-    price: "Rp300.000",
-    note: "Scope otomatisasi sederhana",
+    price: null,
+    note: "Estimasi mengikuti alur kerja, integrasi, dan frekuensi proses.",
     cta: "Diskusikan alur kerja",
   },
   {
-    icon: "collection",
     title: "Data Collection & Scraping",
-    description:
-      "Kumpulkan informasi dari sumber yang sesuai menjadi dataset terstruktur.",
-    examples: [
-      "Pengumpulan data web",
-      "Ekstraksi & pengolahan data",
-      "Persiapan dataset",
-    ],
+    description: "Informasi masih tersebar? Kumpulkan dari sumber yang sesuai menjadi dataset terstruktur yang siap dipakai.",
+    examples: ["Pengumpulan informasi dari sumber yang diizinkan", "Ekstraksi, perapian, dan penyusunan kolom", "Output CSV atau Excel sesuai kebutuhan"],
     tools: "Python · CSV · Excel",
-    price: "Rp300.000",
-    note: "Setelah cek kelayakan sumber",
-    cta: "Cek kebutuhan data",
+    price: "Rp150.000",
+    note: "Untuk pengambilan data sederhana, setelah cek kelayakan sumber.",
+    cta: "Cek kebutuhan scraping",
   },
 ];
 
 export const faqs = [
-  [
-    "Berapa harga jasanya?",
-    "Basic Data Cleaning mulai dari Rp75.000. Standard mulai dari Rp150.000 untuk cleaning dan analisis deskriptif sederhana. Proyek Custom mulai dari Rp300.000. Harga akhir mengikuti jumlah data, kompleksitas, tools, dan output; scope serta biaya disepakati sebelum pengerjaan.",
-  ],
-  [
-    "Data saya masih berantakan, apakah bisa?",
-    "Bisa. Kirim gambaran masalah dan contoh struktur datanya. YOData dapat membantu merapikan format, memeriksa duplikat, nilai kosong, serta konsistensi. Penanganan nilai kosong atau data yang meragukan dibahas sesuai konteks, bukan diisi sembarangan.",
-  ],
-  [
-    "Bisa untuk kebutuhan bisnis?",
-    "Bisa, termasuk dashboard penjualan, pemantauan KPI, rekap laporan, penggabungan file, serta otomatisasi pekerjaan data untuk UMKM dan tim kecil.",
-  ],
-  [
-    "Bisa untuk penelitian atau skripsi?",
-    "Bisa melalui dukungan cleaning, analisis statistik, visualisasi, konsultasi metode analisis, dan penjelasan hasil. Peneliti tetap bertanggung jawab atas substansi, penulisan, dan kepatuhan pada aturan institusinya.",
-  ],
-  [
-    "Berapa lama pengerjaannya?",
-    "Estimasi waktu diberikan setelah data, kebutuhan, dan output ditinjau. Kompleksitas analisis, kondisi data, serta ruang lingkup revisi akan dibahas sebelum pengerjaan dimulai.",
-  ],
-  [
-    "Bagaimana kerahasiaan data saya?",
-    "Untuk konsultasi awal, cukup kirim struktur atau sampel yang sudah disamarkan. Data pelanggan digunakan untuk scope yang disepakati dan tidak ditampilkan sebagai portofolio tanpa izin. Jika ada kebutuhan khusus terkait akses, penyimpanan, atau penghapusan file, sampaikan sebelum berbagi data.",
-  ],
-  [
-    "Bagaimana cara memulai?",
-    "Klik tombol WhatsApp, lalu ceritakan kebutuhan, format atau contoh struktur data, output yang diharapkan, dan tenggat jika ada. YOData akan meninjau scope dan memberikan estimasi yang sesuai.",
-  ],
-  [
-    "Apakah bisa proyek custom dan scraping?",
-    "Bisa didiskusikan. Kelayakan ditinjau lebih dulu berdasarkan sumber data, akses yang diizinkan, aturan robots, ketentuan situs, dan batasan teknis. Tidak semua website dapat atau boleh di-scrape.",
-  ],
+  ["Apakah harga yang tertera sudah pasti?", "Harga tersebut adalah harga mulai untuk scope sederhana. Cleaning dasar mulai Rp75.000; statistik deskriptif sederhana, dashboard sederhana, dan scraping sederhana mulai Rp150.000. Biaya akhir mengikuti kondisi dan jumlah data, metode, tools, output, serta kompleksitas. Model dan automasi diestimasi setelah kebutuhan ditinjau. Scope dan biaya disepakati sebelum pengerjaan."],
+  ["Bisa untuk riset atau skripsi dengan SPSS?", "Bisa untuk persiapan data, pemilihan metode, analisis statistik dengan SPSS atau tools lain, dan penjelasan hasil. Metode disesuaikan dengan pertanyaan riset serta asumsi analisis. Peneliti tetap bertanggung jawab atas substansi, penulisan, dan aturan institusinya."],
+  ["Jenis model apa yang bisa didiskusikan?", "Klasifikasi, regresi atau prediksi pada data tabular; pengolahan citra dan NLP; serta unsupervised learning seperti clustering. Deep learning, transformer, dan embedding dapat dibahas sesuai dataset, tujuan, kebutuhan komputasi, dan evaluasi. Tidak ada jaminan angka akurasi sebelum eksperimen."],
+  ["Bagaimana waktu pengerjaan dan kerahasiaan data?", "Estimasi diberikan setelah kebutuhan dan kondisi data ditinjau. Untuk konsultasi awal, cukup kirim struktur atau sampel yang sudah disamarkan. Data digunakan untuk scope yang disepakati dan tidak ditampilkan sebagai portofolio tanpa izin. Kebutuhan akses, penyimpanan, penghapusan file, serta revisi dibahas di awal."],
+  ["Apakah semua website bisa di-scrape?", "Tidak semua. Kelayakan diperiksa berdasarkan izin akses, ketentuan situs, robots, struktur sumber, dan batasan teknis. Sumber serta output yang dibutuhkan ditinjau sebelum biaya dan pengerjaan disepakati."],
 ];
